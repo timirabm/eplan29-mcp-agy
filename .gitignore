@@ -1,0 +1,37 @@
+# Build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.cache
+.vs/
+.vscode/
+
+# Python virtualenvs & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Compiled local binaries (rebuild from engineering/api-kit-src and eplan-mcp/src)
+engineering/local-bin/
+*.exe
+*.dll
+
+# EPLAN project files, backups, exports & temp artifacts
+*.elk
+*.edb/
+*.zw1
+*.zw9
+*.lck
+*.pdf
+*.png
+*.jpg
+*.log
+*.tmp
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

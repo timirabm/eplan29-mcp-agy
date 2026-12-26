@@ -1,0 +1,69 @@
+﻿<Project>
+  <!--
+    Central Package Management: every NuGet version is declared here exactly once.
+    Projects reference packages without a Version attribute.
+    Adding a dependency needs a reason in the commit body (see docs/standards/engineering-handbook.html#review).
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Official MCP C# SDK (Apache-2.0); 2.x implements the 2026-07-28 revision and keeps 2025-11-25 clients working. -->
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+    <!-- Apache-2.0; official, actively maintained SDK HTTP transport on Kestrel (ADR-0018).
+         Must match ModelContextProtocol. Alternative: custom HTTP transport, rejected to keep SDK protocol handling. -->
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <!-- MIT. The Workbench logs through its ILogger (coding standards 6); the Host gets the same version through Hosting. -->
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.14" />
+    <!--
+      Bridge JSON (MIT). Compile-time only in the Bridge: EPLAN 2026 ships 13.0.3 and the add-in uses that copy
+      (coding standards 9.7). Never raise above the version in the EPLAN Bin directory.
+    -->
+    <PackageVersion Include="Newtonsoft.Json" Version="6.0.8" />
+  </ItemGroup>
+  <ItemGroup Label="Development tools">
+    <!-- MIT, no dependencies. Reads the agent eval task files (evals/, agent evals design 4.1); never shipped. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <!--
+      MIT. eng/coverage only (EPLAN API coverage, never shipped): compiles the Bridge sources to find which EPLAN members
+      the adapters bind to, overloads included. Same release as BannedApiAnalyzers.
+    -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.6.0" />
+    <!--
+      MIT. Spike S9's driver only: EPLAN's Remote Client references System.Memory 4.0.1.2 (this package), which the
+      EPLAN Bin directory lacks (api-notes B4). Never shipped.
+    -->
+    <PackageVersion Include="System.Memory" Version="4.5.5" />
+    <!--
+      Microsoft Software License Terms (not MIT; see the spike README). Spike S18's WinUI 3 prototype only
+      (spikes/S18-workbench-ui, ADR-0015 option 1): latest stable 2.x on 2026-10-20. No project in EplanMcp.Ci.slnf
+      references it, and nothing ships with it: ADR-0017 chose WPF. Kept only so the spike still builds.
+    -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
+    <!-- The same release split into its component packages: WinUI and windowing only, without AI, ML, Search, Widgets (S18Slim). -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK.WinUI" Version="2.3.9" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.1.9" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.DWrite" Version="2.1.0" />
+  </ItemGroup>
+  <ItemGroup Label="Analyzers">
+    <!--
+      MIT. Build time only, never shipped: rejects EPLAN members that look like reads but write
+      (src/EplanMcp.Bridge.Eplan/BannedSymbols.txt, M2 design section 5).
+    -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+  <ItemGroup Label="Tests">
+    <!-- Apache-2.0. Runs on Microsoft.Testing.Platform, which global.json selects for `dotnet test`. -->
+    <PackageVersion Include="xunit.v3" Version="4.0.2" />
+    <!--
+      MIT. Tool contract snapshots (docs/standards/engineering-handbook.html#testing), test projects only. From 33.0 the Verify core package
+      ships under the Open Source Maintenance Fee EULA (a fee for revenue-generating users) instead of MIT, so Verify is
+      pinned to 32.x: moving to 33 is the project owner's decision, and this pin makes restore fail until it is taken.
+      32.0.1 is built against xunit.v3 3.2 and runs on 4.x.
+    -->
+    <PackageVersion Include="Verify.XunitV3" Version="32.0.1" />
+    <PackageVersion Include="Verify" Version="32.0.1" />
+  </ItemGroup>
+</Project>

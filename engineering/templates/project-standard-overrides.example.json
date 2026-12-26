@@ -1,0 +1,97 @@
+{
+  "drawingFrame": {
+    "name": "A4_Landscape_Custom",
+    "paper": "A4",
+    "orientation": "landscape",
+    "logicalSizeMm": {"width": 420, "height": 297},
+    "coordinateSpaceNote": "drawingFrame.innerBoxMm and qa.visual margins use physical PDF paper mm (A4 landscape = 297x210 mm, top-left origin); EPLAN native schematic coordinates (bottomLeft/topRight) use logical plot-frame model mm (420x297 mm, bottom-left origin).",
+    "innerBoxMm": {
+      "x": null,
+      "y": null,
+      "width": 288.5,
+      "height": 187.4,
+      "contentInsetsMm": {"left": 0, "top": 0, "right": 0, "bottom": 0}
+    }
+  },
+  "symbolLibraries": ["IEC_symbol", "SPECIAL"],
+  "generation": {
+    "projectName": "Example automation project",
+    "pages": {
+      "panel:c01": {"page": "=DEMO+c01/800", "replaceExisting": false}
+    }
+  },
+  "masterData": {
+    "custom2dMacroSubdir": "Custom2D",
+    "embeddedPanelForm": "F18_Panel_4Column_Custom.f18",
+    "standalonePanelForm": "F18_001.f18",
+    "masterPanelTemplatePage": null
+  },
+  "layers": {
+    "geometryExample": "EPLAN100",
+    "textExample": "EPLAN108"
+  },
+  "pageBands": [
+    {"start": 1, "end": 9, "purpose": "Overview and routing"},
+    {"start": 10, "end": 49, "purpose": "Power distribution"},
+    {"start": 50, "end": 99, "purpose": "Motor starters and drives"},
+    {"start": 100, "end": 149, "purpose": "PLC, remote stations, and network"},
+    {"start": 150, "end": 199, "purpose": "Installed I/O modules"},
+    {"start": 200, "end": 599, "purpose": "Mechanisms and field sensing"},
+    {"start": 600, "end": 699, "purpose": "Safety functions and interfaces"},
+    {"start": 700, "end": 749, "purpose": "Operator controls and indication"},
+    {"start": 750, "end": 799, "purpose": "Reserved"},
+    {"start": 800, "end": 899, "purpose": "Mounting panels and enclosure drawings"},
+    {"start": 900, "end": null, "purpose": "Standalone reports"}
+  ],
+  "powerNumbering": {
+    "groupSupply": "24V{group:02d}",
+    "groupReturn": "0V{group:02d}",
+    "branch": "{groupDesignation}{branch:02d}",
+    "transferGroup": "{branchDesignation}{segment:02d}"
+  },
+  "cableDefaults": {
+    "dragChainPowerCandidate": "TRVV 5×6 mm²",
+    "fixedPowerCandidate": "RVV 5×2.5 mm²",
+    "shieldedControlCandidate": "RVVP 3×0.5 mm²"
+  },
+  "panelLayout": {
+    "plcIoExpansion": {
+      "reserveWhenRailSpaceAvailable": true,
+      "side": "right",
+      "continuousRail": true,
+      "markWithDashedFrame": true,
+      "candidateModuleCount": [2, 5],
+      "distributedIoReferenceWidthMm": [100, 250],
+      "preferNetworkDevicesSameRow": true,
+      "networkDeviceClasses": ["PLC", "工业交换机", "光纤收发器", "运维网关", "协议网关", "远程 I/O 耦合器"]
+    }
+  },
+  "embeddedPanelReport": {
+    "form": "F18_Panel_4Column_Custom.f18",
+    "columns": ["Row", "Device tag", "Part or function description", "Type number"],
+    "descriptionProperty": "FUNC_TEXT",
+    "descriptionPropertyId": 20011
+  },
+  "qa": {
+    "visual": {
+      "maxCenterOffsetMm": {"x": 8, "y": 10},
+      "minimumMarginMm": {"normal": 8, "dense": 6},
+      "maximumPanelStrokePt": 0.8,
+      "jumpMode": "widget",
+      "minimumJumpCoverage": 1.0,
+      "maximumLeftClipCount": 0,
+      "maximumTextOverlapCount": 0,
+      "maximumDraftHitCount": 0
+    }
+  },
+  "pdfExport": {
+    "schemeName": "auto",
+    "degreeOfColor": "Color",
+    "simplifiedJump": true,
+    "generateDevicePages": false,
+    "linkToEvaluationDescription": true,
+    "linkToFuncDescription": true,
+    "minimumNormalMarginMm": 8,
+    "minimumDenseMarginMm": 6
+  }
+}

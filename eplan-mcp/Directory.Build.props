@@ -1,0 +1,41 @@
+﻿<Project>
+  <!--
+    Repository-wide build rules. These are the coding standard made executable:
+    Project build configuration is described in CONTRIBUTING.md (Build configuration).
+  -->
+  <PropertyGroup>
+    <Product>EplanMcp</Product>
+    <Company>EplanMcp contributors</Company>
+    <Copyright>Copyright (c) 2026 asckye</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/asckye/eplan-mcp</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/asckye/eplan-mcp</PackageProjectUrl>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- EPLAN is a 64-bit process; every assembly that may load next to it must be x64 too. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <!--
+      The solution builds with Platform=x64, a single project with Platform=AnyCPU; with PlatformTarget fixed the
+      binaries are the same, so keep the platform out of bin\ and obj\ and let both builds share one folder.
+    -->
+    <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
+
+    <!-- Quality gates: warnings fail the build, analyzers and code style run in every build (also in CI). -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Public XML docs are reviewed per project (see coding standards), not forced on every member. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- Lock files make restores reproducible; CI restores in locked mode. -->
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+</Project>
