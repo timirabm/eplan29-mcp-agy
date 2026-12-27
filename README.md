@@ -1,4 +1,4 @@
-# EPLAN Electric P8 2.9 SP1 — Fused MCP & Engineering Skill (`eplan29-mcp`)
+# EPLAN Electric P8 2.9 SP1 — 三库融合 MCP 服务与工业电气制图技能套件（`eplan29-mcp`）
 
 专为 **EPLAN Electric P8 2.9 SP1 (x64, `2.9.4.14642`)** 深度定制的三库融合 MCP 服务与工业电气制图技能套件，在一套统一架构内同时提供 **135 个实时安全交互工具** + **10 个离线工程流水线工具** + **2.9 实战避坑规范与质检门禁脚本**。
 
